@@ -1,15 +1,11 @@
 import os
 
-from dotenv import load_dotenv
-from langchain_google_genai import ChatGoogleGenerativeAI
+from google import genai
+from config.settings import settings
 
 
-load_dotenv()
-
-
-llm = ChatGoogleGenerativeAI(
-    model="gemini-2.5-flash",
-    google_api_key=os.getenv("GEMINI_API_KEY"),
+client = genai.Client(
+    api_key=settings.GEMINI_API_KEY
 )
 
 
@@ -27,6 +23,9 @@ Articles:
     for i, article in enumerate(articles, 1):
         prompt += f"{i}. {article['title']}\n"
 
-    response = llm.invoke(prompt)
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=prompt
+    )
 
-    return response.content
+    return response.text
