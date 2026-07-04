@@ -15,3 +15,5 @@ result = graph.invoke(initial_state)
 
 print("\n=== FINAL STATE ===")
 print(result)
+
+print(graph.get_graph().draw_mermaid())

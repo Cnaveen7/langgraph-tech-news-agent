@@ -1,17 +1,12 @@
-import os
 import smtplib
 
 from email.mime.text import MIMEText
-from dotenv import load_dotenv
-
-
-load_dotenv()
-
+from config.settings import settings
 
 def send_email(subject: str, body: str):
 
-    sender = os.getenv("EMAIL_ADDRESS")
-    password = os.getenv("EMAIL_PASSWORD")
+    sender = settings.EMAIL_ADDRESS
+    password = settings.EMAIL_PASSWORD
 
     msg = MIMEText(body)
 
