@@ -7,7 +7,8 @@ initial_state = {
     "summary": "",
     "email_body": "",
     "email_sent": False,
-    "error": ""
+    "error": "",
+    "retry_count": 0,
 }
 
 

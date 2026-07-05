@@ -24,3 +24,6 @@ def summarize_news(state: AgentState):
         return {
             "error": str(e)
         }
+    # return {
+    #     "error": "Gemini API failed"
+    # }

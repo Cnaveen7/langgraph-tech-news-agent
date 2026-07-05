@@ -7,3 +7,4 @@ class AgentState(TypedDict):
     email_body: str
     email_sent: bool
     error: str
+    retry_count: int
